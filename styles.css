@@ -215,10 +215,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   padding: 0 var(--gutter);
 }
 .logo { display: inline-flex; align-items: center; gap: 12px; color: var(--text-light); }
-.logo svg { flex: none; width: 26px; height: 26px; color: var(--sand); }
-.logo__text { display: flex; flex-direction: column; line-height: 1.1; }
-.logo__text b { font: 500 16px/1.15 var(--font-display); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
-.logo__text small { font: 500 9.5px/1.5 var(--font-body); letter-spacing: .24em; text-transform: uppercase; color: var(--muted-light); white-space: nowrap; }
+.logo__mark { flex: none; width: 36px; height: 36px; fill: currentColor; }   /* monogramme AR, lin */
+.logo__mark .logo__bar { fill: var(--sand); }                                  /* barre du A, sable */
+.logo__text { display: flex; flex-direction: column; gap: 5px; }
+.logo__text b { font: 600 19px/.86 var(--font-display); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+.logo__text small { font: 500 9.3px/1 var(--font-body); letter-spacing: .34em; text-transform: uppercase; color: var(--muted-light); white-space: nowrap; }
 .nav__links { display: flex; gap: 26px; margin-left: auto; }
 .nav__links a {
   font: 500 12px var(--font-body);
@@ -1022,7 +1023,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .title--small { font-size: clamp(30px, 8.6vw, 40px); }
   .lead { font-size: 15.5px; line-height: 1.55; }
   .head { gap: 10px; margin-bottom: 26px; }
-  .logo__text b { font-size: 15px; letter-spacing: .14em; }
+  .logo__mark { width: 32px; height: 32px; }
+  .logo__text b { font-size: 17px; }
+  .logo__text small { font-size: 8.5px; letter-spacing: .26em; }
   .page { padding: 100px 0 56px; }
 
   /* Accueil */

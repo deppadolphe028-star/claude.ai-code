@@ -13,6 +13,21 @@ chantiers (`realisations/fond-accueil.jpg`, recadrée depuis `apres.jpg`).
 Les polices sont hébergées avec le site (`fonts/`, licence SIL Open Font License) : aucune requête vers
 Google Fonts ou un autre service.
 
+## Le logo
+Le monogramme AR (la jambe du A s'appuie sur la hampe du R, barre du A couleur sable), suivi de
+« RÉNOVATION » en Oswald et de « COUVREUR · MORBIHAN » en Inter. Couleurs : lin `#F3EEE6`,
+sable `#D7A46C`, bronze `#8F5B36`, anthracite `#15181B` (les mêmes que le site).
+
+Le monogramme est redessiné en vectoriel à partir de la planche du logo choisi : il reste net à
+toutes les tailles. Il figure dans l'en-tête et le pied de page des trois pages, et sert d'icône.
+- `logo/monogramme.svg` — le monogramme seul, fond transparent
+- `logo/logo-anthracite.png` — version horizontale sur fond anthracite
+- `logo/logo-papier.png` — version verticale sur fond papier
+- `logo/icone-512.png` — icône carrée (fiche Google, réseaux sociaux)
+- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` — icônes de l'onglet et de l'écran
+  d'accueil du téléphone
+- `logo/generer.py` — recrée `monogramme.svg` et `favicon.svg` à partir des mesures du logo
+
 ## La page d'accueil
 1. **Accueil** : titre, photo d'ardoises assombrie, maison 3D dont l'ardoise se pose rang par rang,
    boutons « Voir la toiture en 3D » et « Demander un devis », appel d'urgence.
@@ -85,6 +100,7 @@ pour chaque carte : le texte, le prénom et l'initiale, la ville, le mois et l'a
 - `fonts/` — les polices et leurs licences
 - `textures/` — les matières de la 3D, et `generer.py` qui les calcule
 - `realisations/` — vos photos de chantiers
+- `logo/`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` — le logo et les icônes
 - `og-image.jpg` — image d'aperçu pour le partage du lien
 
 ## Avant la mise en ligne
@@ -95,7 +111,8 @@ Cherchez `À REMPLACER`, `À VÉRIFIER` et `À COMPLÉTER` dans les fichiers HTM
 - engagements affichés (devis gratuit, garantie décennale) et textes des prestations de nettoyage
 - ville du comparatif en ardoise et du chantier en tuiles ; nature exacte des travaux de Plœmeur et
   de Lorient (légendes déduites des photos, marquées `À VÉRIFIER`)
-- une fois le site en ligne : l'adresse complète de `og-image.jpg` dans `og:image`, et `og:url`
+- une fois le site en ligne : l'adresse complète de `og-image.jpg` dans `og:image`, et `og:url` ;
+  l'adresse complète de `logo/icone-512.png` dans `logo` des données structurées
 - copier `three.min.js` dans le site plutôt que de le charger depuis cdnjs
 
 ## Aperçu local
