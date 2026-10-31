@@ -4,19 +4,25 @@ Photos des chantiers — section « Réalisations » de la page d'accueil
 Uniquement des chantiers d'A R Rénovation, publiés avec l'accord du client.
 
 Déjà en place :
-  avant.jpg et apres.jpg    le comparatif avant / après (toiture en ardoise démoussée et traitée)
-  chantier-2.jpg            couverture refaite en tuiles (montage : avant en haut, après en bas)
-  chantier-1.jpg            démoussage d'une toiture en tuiles (montage côte à côte), pas affichée
-                            actuellement
-  fond-accueil.jpg          la photo d'ardoises en fond de l'accueil (recadrée depuis apres.jpg)
+  avant.jpg et apres.jpg       le comparatif avant / après (toiture en ardoise démoussée et traitée)
+  chantier-2.jpg               couverture refaite en tuiles (montage : avant en haut, après en bas)
+  renovation-ploemeur.jpg      Plœmeur, ardoise : avant à gauche, après à droite (montage recadré)
+  demoussage-auray.jpg         Auray, démoussage d'une toiture en ardoise, à mi-chantier
+  ardoise-lorient.jpg          Lorient, toiture en ardoise pendant les travaux (fenêtre de toit)
+  chantier-1.jpg               démoussage d'une toiture en tuiles (montage côte à côte), pas affichée
+  fond-accueil.jpg             la photo d'ardoises en fond de l'accueil (recadrée depuis apres.jpg)
+
+Les photos sont réenregistrées sans leurs métadonnées (appareil, position GPS).
 
 Pour ajouter un chantier :
 1. mettez la photo dans ce dossier (JPG, environ 1600 pixels de large, moins de 500 Ko) ;
-2. dans index.html, section « Réalisations », copiez un bloc <figure class="work"> ... </figure> ;
-3. changez le nom du fichier (src), la description de la photo (alt) et la légende.
+2. dans index.html, section « Réalisations », copiez un bloc <figure class="work"> ... </figure>
+   à l'intérieur de « works__more » ;
+3. changez le nom du fichier (src), la description de la photo (alt) et la légende :
+   matériau et ville en petit (« Ardoise · Lorient »), puis la nature des travaux.
 
-Pour un montage avant / après (deux photos l'une sous l'autre), gardez la classe « photo--pair » et
-les deux étiquettes « Avant » et « Après » ; pour une photo simple, retirez-les.
+Étiquettes « Avant » et « Après » : gardez la classe « photo--pair » pour un montage l'un sous
+l'autre, « photo--split » pour un montage côte à côte ; pour une photo simple, retirez-les.
 
 Conseils : photos prises de jour, toiture bien visible, sans personne reconnaissable ni plaque
 d'immatriculation. Vous pouvez aussi simplement envoyer les photos et les légendes (ville, année)

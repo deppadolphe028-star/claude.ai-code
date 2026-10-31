@@ -26,7 +26,9 @@ Google Fonts ou un autre service.
 5. **02 / Entretien et nettoyage** : simulation 3D du démoussage. On choisit la couverture, puis le
    curseur (ou « Voir le démoussage ») nettoie la toiture du faîtage vers la gouttière, suivi du
    traitement hydrofuge. Puis la méthode en trois temps et les quatre prestations de nettoyage.
-6. **03 / Réalisations** : comparatif avant / après à faire glisser et photo de chantier.
+6. **03 / Réalisations** : comparatif avant / après à faire glisser, puis quatre chantiers
+   (tuiles ; ardoise à Plœmeur, Auray et Lorient), en grille sur ordinateur et en cartes à faire
+   glisser sur téléphone. La ville de chaque chantier figure dans sa légende.
 7. **04 / Diagnostic express** : le visiteur touche ce qu'il constate, sa demande se rédige toute seule.
 8. **05 / Comment ça se passe**, **questions fréquentes**, bandeau « Parlons de votre projet ».
 9. **Contact** : téléphone, WhatsApp, e-mail, secteur (tout le Morbihan), encadré urgence et
@@ -91,7 +93,8 @@ Cherchez `À REMPLACER`, `À VÉRIFIER` et `À COMPLÉTER` dans les fichiers HTM
 - `mentions-legales.html` : forme juridique, SIREN, adresse, dirigeant, hébergeur, assureur décennal,
   médiateur de la consommation
 - engagements affichés (devis gratuit, garantie décennale) et textes des prestations de nettoyage
-- ville et année de chaque chantier photographié
+- ville du comparatif en ardoise et du chantier en tuiles ; nature exacte des travaux de Plœmeur et
+  de Lorient (légendes déduites des photos, marquées `À VÉRIFIER`)
 - une fois le site en ligne : l'adresse complète de `og-image.jpg` dans `og:image`, et `og:url`
 - copier `three.min.js` dans le site plutôt que de le charger depuis cdnjs
 

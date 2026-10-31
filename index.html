@@ -362,14 +362,16 @@
   </section>
 
   <!-- 03 / Réalisations : uniquement des chantiers de l'entreprise, publiés avec l'accord du client.
-       À COMPLÉTER : la ville et l'année de chaque chantier (ajouter <span class="work__place">Ville — année</span> dans la légende).
-       Pour ajouter un chantier : copier un bloc <figure class="work"> et mettre la photo dans realisations/. -->
+       La ville de chaque chantier suit le matériau dans la légende (« Ardoise · Lorient »).
+       À COMPLÉTER : la ville du comparatif et du chantier en tuiles.
+       Pour ajouter un chantier : copier un bloc <figure class="work"> de « works__more » et mettre la photo dans realisations/.
+       Étiquettes : photo--pair (avant en haut, après en bas), photo--split (avant à gauche, après à droite). -->
   <section class="section section--dark" id="realisations">
     <div class="wrap">
       <header class="head">
         <p class="kicker">03 / Réalisations</p>
         <h2 class="title">Le travail,<span class="accent">en vrai.</span></h2>
-        <p class="lead">Des photos de nos chantiers, prises avant et après les travaux.</p>
+        <p class="lead">Des photos de nos chantiers dans le Morbihan : avant, pendant et après les travaux.</p>
       </header>
       <div class="works">
         <figure class="work work--wide">
@@ -387,11 +389,29 @@
           </div>
           <figcaption><span class="kicker">Ardoise</span>Démoussage et traitement hydrofuge</figcaption>
         </figure>
-        <figure class="work">
-          <div class="photo photo--pair"><img src="realisations/chantier-2.jpg" alt="Toiture en bac acier sous échafaudage, puis la même maison avec sa couverture refaite en tuiles" loading="lazy"><span class="tag">Avant</span><span class="tag tag--after">Après</span></div>
-          <figcaption><span class="kicker">Tuiles</span>Couverture refaite</figcaption>
-        </figure>
+        <!-- Les autres chantiers : en grille sur ordinateur, en cartes à faire glisser sur téléphone -->
+        <div class="works__more">
+          <figure class="work">
+            <div class="photo photo--pair"><img src="realisations/chantier-2.jpg" alt="Toiture en bac acier sous échafaudage, puis la même maison avec sa couverture refaite en tuiles" loading="lazy"><span class="tag">Avant</span><span class="tag tag--after">Après</span></div>
+            <figcaption><span class="kicker">Tuiles</span>Couverture refaite</figcaption>
+          </figure>
+          <!-- À VÉRIFIER : la nature des travaux de Plœmeur (démoussage, fenêtre de toit et faîtage ?) -->
+          <figure class="work">
+            <div class="photo photo--split"><img src="realisations/renovation-ploemeur.jpg" alt="Toiture en ardoise couverte de lichens avec une ancienne fenêtre de toit, puis la même toiture rénovée, propre, avec une fenêtre de toit neuve" loading="lazy"><span class="tag">Avant</span><span class="tag tag--after">Après</span></div>
+            <figcaption><span class="kicker">Ardoise · Plœmeur</span>Rénovation de la toiture</figcaption>
+          </figure>
+          <figure class="work">
+            <div class="photo photo--split"><img src="realisations/demoussage-auray.jpg" alt="Toiture en ardoise pendant le démoussage : à gauche de l’échelle les ardoises encore couvertes de lichens, à droite les ardoises nettoyées" loading="lazy"><span class="tag">Avant</span><span class="tag tag--after">Après</span></div>
+            <figcaption><span class="kicker">Ardoise · Auray</span>Démoussage, à mi-chantier</figcaption>
+          </figure>
+          <!-- À VÉRIFIER : la nature des travaux de Lorient (pose d'une fenêtre de toit ?) -->
+          <figure class="work">
+            <div class="photo"><img src="realisations/ardoise-lorient.jpg" alt="Toiture en ardoise en cours de travaux : ardoises déposées jusqu’aux liteaux autour d’une fenêtre de toit neuve, échelles de couvreur et garde-corps" loading="lazy"><span class="tag">Pendant les travaux</span></div>
+            <figcaption><span class="kicker">Ardoise · Lorient</span>Pose d’une fenêtre de toit</figcaption>
+          </figure>
+        </div>
       </div>
+      <p class="swipe" aria-hidden="true">Faites glisser <svg class="ico" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></p>
       <div class="works__cta">
         <a class="btn btn--sand" href="#contact">Votre toiture est la prochaine ? Demander un devis <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5.5 4H12v6.5"/></svg></a>
       </div>

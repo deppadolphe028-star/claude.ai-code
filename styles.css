@@ -691,7 +691,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 
 /* ---------- 03 / Réalisations ---------- */
 
-.works { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 16px; align-items: start; }
+.work--wide { grid-column: span 2; }
+.works__more { display: contents; }               /* ses cartes se rangent dans la grille de .works */
+.works__more .photo { aspect-ratio: 4 / 3; }
 .work figcaption { display: flex; flex-direction: column; gap: 4px; padding-top: 14px; font: 500 22px/1.2 var(--font-display); color: var(--text-light); }
 .photo { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--slate); }
 .photo img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s ease; }
@@ -711,9 +714,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   color: var(--text-light);
   pointer-events: none;
 }
-.photo--pair .tag { display: none; }
-.photo--pair.is-loaded .tag { display: block; }
+.photo .tag { display: none; }
+.photo.is-loaded .tag { display: block; }
 .photo--pair .tag--after { top: calc(50% + 14px); }
+.photo--split .tag--after { left: calc(50% + 10px); }
 .compare { --pos: 50%; position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--radius); background: var(--slate); }
 .compare__side { position: absolute; inset: 0; }
 .compare__side img { position: absolute; inset: 0; object-position: var(--focus, 50% 50%); }
@@ -970,7 +974,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .method li, .method li + li { padding: 22px 0; border-left: 0; }
   .method li + li { border-top: 1px solid var(--line-light); }
   .cards { grid-template-columns: repeat(2, 1fr); }
-  .works { grid-template-columns: 1fr; }
+  .works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work--wide { grid-column: 1 / -1; }
   .diag, .faq-wrap, .contact { grid-template-columns: 1fr; gap: 32px; }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .steps li, .steps li + li { padding: 24px 24px 24px 0; border-left: 0; }
@@ -1100,6 +1105,23 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 
   /* Réalisations */
   .work figcaption { padding-top: 10px; font-size: 19px; }
+  /* Le comparatif en grand, puis les autres chantiers en cartes à faire glisser */
+  .works { display: block; }
+  .work--wide { margin-bottom: 22px; }
+  .works__more {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 80%;
+    gap: 10px;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--gutter);
+    scrollbar-width: none;
+  }
+  .works__more::-webkit-scrollbar { display: none; }
+  .works__more .work { scroll-snap-align: start; }
   .works__cta { margin-top: 24px; }
   .works__cta .btn { width: 100%; justify-content: space-between; text-align: left; }
 
