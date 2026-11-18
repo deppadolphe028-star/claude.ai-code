@@ -46,17 +46,20 @@ toutes les tailles. Il figure dans l'en-tête et le pied de page des trois pages
    glisser sur téléphone. La ville de chaque chantier figure dans sa légende.
 7. **04 / Diagnostic express** : le visiteur touche ce qu'il constate, sa demande se rédige toute seule.
 8. **05 / Comment ça se passe**, **questions fréquentes**, bandeau « Parlons de votre projet ».
-9. **Contact** : téléphone, WhatsApp, e-mail, secteur (tout le Morbihan), encadré urgence et
-   formulaire. Le formulaire prépare la demande ; le visiteur l'envoie lui-même par e-mail ou par
-   WhatsApp (le site n'enregistre rien).
+9. **Contact** : téléphone, WhatsApp, e-mail, secteur (basés à Lorient, tout le Morbihan), encadré
+   urgence et formulaire. La demande part toute seule par e-mail grâce au service FormSubmit
+   (formsubmit.co) ; si l'envoi échoue (pas de réseau, formulaire pas encore activé), le visiteur
+   peut l'envoyer en un geste depuis sa messagerie ou WhatsApp. Un champ piège bloque les robots.
+   Le site n'enregistre rien.
 
 Sur mobile : menu plein écran, barre fixe « Appeler / Devis gratuit » en bas de l'écran (masquée
 quand le formulaire est affiché). La page y est resserrée (environ 11 écrans de haut) : services et
 prestations de nettoyage en cartes à faire glisser au doigt, couvertures de la maquette sur une ligne,
 étapes en liste compacte, encadré urgence sur une ligne, formulaire sur deux colonnes.
 
-Autres pages : `tarifs.html` (barème des prix, obligatoire pour les dépannages et l'entretien de
-toiture) et `mentions-legales.html` (mentions, assurance, médiation, données personnelles).
+Autre page : `mentions-legales.html` (éditeur, hébergeur, médiation, données personnelles, cookies).
+La page de tarifs a été retirée ; elle reste dans l'historique du dépôt (commit 21e1f4c) si les prix
+doivent être affichés plus tard.
 
 ## La 3D
 Une maison sur un îlot de pelouse, avec les vraies couleurs des matériaux : charpente en bois,
@@ -93,10 +96,11 @@ pour chaque carte : le texte, le prénom et l'initiale, la ville, le mois et l'a
 « Avis » dans les menus et mettre les liens de la fiche Google sur les deux boutons du bas.
 
 ## Fichiers
-- `index.html`, `tarifs.html`, `mentions-legales.html` — les pages
-- `styles.css` — le design, commun aux trois pages (couleurs en tête de fichier)
+- `index.html`, `mentions-legales.html` — les pages
+- `styles.css` — le design, commun aux deux pages (couleurs en tête de fichier)
 - `roof3d.js` — les trois scènes 3D
-- `script.js` — devis pré-remplis, maquette (couvertures, couches), diagnostic, formulaire, menu mobile
+- `script.js` — devis pré-remplis, maquette (couvertures, couches), diagnostic, envoi du formulaire
+  (FormSubmit, avec solution de secours), menu mobile
 - `fonts/` — les polices et leurs licences
 - `textures/` — les matières de la 3D, et `generer.py` qui les calcule
 - `realisations/` — vos photos de chantiers
@@ -105,15 +109,17 @@ pour chaque carte : le texte, le prénom et l'initiale, la ville, le mois et l'a
 
 ## Avant la mise en ligne
 Cherchez `À REMPLACER`, `À VÉRIFIER` et `À COMPLÉTER` dans les fichiers HTML :
-- `tarifs.html` : taux horaire, déplacement, prix des prestations, TVA
-- `mentions-legales.html` : forme juridique, SIREN, adresse, dirigeant, hébergeur, assureur décennal,
-  médiateur de la consommation
-- engagements affichés (devis gratuit, garantie décennale) et textes des prestations de nettoyage
+- `mentions-legales.html` : les coordonnées du médiateur de la consommation (obligatoire pour une
+  entreprise qui travaille pour des particuliers)
+- engagements affichés (devis gratuit, artisan couvreur) et textes des prestations de nettoyage
 - ville du comparatif en ardoise et du chantier en tuiles ; nature exacte des travaux de Plœmeur et
   de Lorient (légendes déduites des photos, marquées `À VÉRIFIER`)
 - une fois le site en ligne : l'adresse complète de `og-image.jpg` dans `og:image`, et `og:url` ;
   l'adresse complète de `logo/icone-512.png` dans `logo` des données structurées
 - copier `three.min.js` dans le site plutôt que de le charger depuis cdnjs
+- une fois le site en ligne : faire une demande test depuis le formulaire, puis cliquer sur le lien
+  « Activate Form » de l'e-mail envoyé par FormSubmit (regarder aussi dans les spams) ; tant que ce
+  n'est pas fait, les visiteurs passent par la solution de secours (e-mail ou WhatsApp)
 
 ## Aperçu local
 `python3 -m http.server` puis http://localhost:8000

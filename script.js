@@ -7,12 +7,12 @@ const travaux = document.getElementById('f-type');
 // Le message proposé s'adapte au type de travaux choisi (toiture ou nettoyage)
 const HINTS = {
   Toiture: message.placeholder,
-  Nettoyage: 'Décrivez ce qu’il faut nettoyer : surface, superficie approximative, accès. Vous pourrez joindre des photos à l’e-mail.',
+  Nettoyage: 'Décrivez ce qu’il faut nettoyer : surface, superficie approximative, accès. Des photos ? Vous pourrez nous les envoyer sur WhatsApp.',
 };
 function updateHint() {
   const option = travaux.selectedOptions[0];
   message.placeholder = (option && HINTS[option.parentElement.label])
-    || 'Décrivez votre demande. Vous pourrez joindre des photos à l’e-mail.';
+    || 'Décrivez votre demande. Des photos ? Vous pourrez nous les envoyer sur WhatsApp.';
 }
 travaux.addEventListener('change', updateHint);
 
@@ -176,21 +176,29 @@ document.getElementById('diag-cta').addEventListener('click', (event) => {
   });
 });
 
-// Envoi de la demande : rien n'est stocké par le site. La demande est rédigée ici,
-// puis le visiteur l'envoie lui-même, par e-mail ou par WhatsApp.
+// Envoi de la demande : elle part toute seule par e-mail, grâce au service FormSubmit.
+// Si l'envoi échoue (pas de réseau, service indisponible, formulaire pas encore activé),
+// le visiteur garde une solution de secours : l'envoyer lui-même par e-mail ou WhatsApp.
 const EMAIL = 'adolpherudy0@gmail.com';
 const WHATSAPP = '33782627856';
+const SEND_URL = `https://formsubmit.co/ajax/${EMAIL}`;
 const form = document.getElementById('devis');
 const submitButton = document.getElementById('devis-submit');
+const submitLabel = submitButton.innerHTML;
 const send = document.getElementById('send');
+const sent = document.getElementById('sent');
 
+// Un seul état visible à la fois : le bouton d'envoi, la confirmation ou la solution de secours
+function showPanel(name) {
+  send.hidden = name !== 'fallback';
+  sent.hidden = name !== 'sent';
+  submitButton.hidden = name !== 'form';
+}
 function showSend(open) {
-  send.hidden = !open;
-  submitButton.hidden = open;
+  showPanel(open ? 'fallback' : 'form');
 }
 
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
+function readForm() {
   const data = new FormData(form);
   const field = (name) => String(data.get(name) || '').trim();
   const subject = `Demande de devis — ${field('travaux')}`;
@@ -198,22 +206,87 @@ form.addEventListener('submit', (event) => {
   if (field('email')) lines.push(`E-mail : ${field('email')}`);
   if (field('ville')) lines.push(`Ville : ${field('ville')}`);
   lines.push(`Travaux : ${field('travaux')}`, '', field('message'));
-  const body = lines.join('\n');
+  return { field, subject, body: lines.join('\n') };
+}
+
+async function sendAutomatically({ field }) {
+  const payload = {
+    _subject: `Nouvelle demande de devis : ${field('travaux')} — ${field('nom')}${field('ville') ? ` (${field('ville')})` : ''}`,
+    _template: 'table',
+    _captcha: 'false',
+    _honey: field('_honey'),
+    Nom: field('nom'),
+    'Téléphone': field('telephone'),
+  };
+  if (field('email')) {
+    payload['E-mail'] = field('email');
+    payload._replyto = field('email');
+  }
+  if (field('ville')) payload.Ville = field('ville');
+  payload.Travaux = field('travaux');
+  payload.Demande = field('message');
+
+  const controller = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), 12000) : 0;
+  try {
+    const response = await fetch(SEND_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined,
+    });
+    const result = await response.json().catch(() => ({}));
+    return response.ok && String(result.success) === 'true';
+  } catch (error) {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (form.getAttribute('aria-busy') === 'true') return;
+  const request = readForm();
+  // Les liens de secours sont prêts au cas où l'envoi automatique échoue
   document.getElementById('send-mail').href =
-    `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    `mailto:${EMAIL}?subject=${encodeURIComponent(request.subject)}&body=${encodeURIComponent(request.body)}`;
   document.getElementById('send-wa').href =
-    `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`${subject}\n\n${body}`)}`;
-  showSend(true);
-  document.getElementById('send-title').focus();
+    `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`${request.subject}\n\n${request.body}`)}`;
+  // Champ piège rempli : c'est un robot, rien n'est transmis
+  if (request.field('_honey')) {
+    showPanel('sent');
+    return;
+  }
+  form.setAttribute('aria-busy', 'true');
+  submitButton.disabled = true;
+  submitButton.textContent = 'Envoi en cours…';
+  const ok = await sendAutomatically(request);
+  form.removeAttribute('aria-busy');
+  submitButton.disabled = false;
+  submitButton.innerHTML = submitLabel;
+  if (ok) {
+    form.reset();
+    updateHint();
+    showPanel('sent');
+    document.getElementById('sent-title').focus();
+  } else {
+    showPanel('fallback');
+    document.getElementById('send-title').focus();
+  }
 });
 
-// Si la demande change, elle doit être préparée à nouveau
+// Si la demande change, on revient au bouton d'envoi
 form.addEventListener('input', () => {
-  if (!send.hidden) showSend(false);
+  if (!send.hidden || !sent.hidden) showPanel('form');
 });
 document.getElementById('send-edit').addEventListener('click', () => {
-  showSend(false);
+  showPanel('form');
   document.getElementById('f-msg').focus();
+});
+document.getElementById('sent-new').addEventListener('click', () => {
+  showPanel('form');
+  document.getElementById('f-nom').focus();
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();

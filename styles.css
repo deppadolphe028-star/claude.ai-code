@@ -1,4 +1,4 @@
-/* A R Rénovation — feuille de style commune (accueil, tarifs, mentions légales)
+/* A R Rénovation — feuille de style commune (accueil, mentions légales)
    Anthracite et panneaux crème, accent sable ; titres étroits en gras et italique élégant. */
 
 /* Polices hébergées avec le site, licence SIL Open Font License (voir fonts/) */
@@ -895,6 +895,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   cursor: pointer;
 }
 .send__edit:hover { color: var(--text-light); }
+.send__text a { color: var(--text-light); text-decoration: underline; text-underline-offset: 3px; }
+/* Champ piège anti-robots : hors de l’écran, jamais rempli par un humain */
+.form__hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+#devis-submit[disabled] { opacity: .75; cursor: progress; }
 
 /* ---------- Pied de page ---------- */
 
