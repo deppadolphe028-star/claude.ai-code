@@ -1,0 +1,8 @@
+JOURNAL DES PARIS FICTIFS — Polymarket (simulation, aucun argent réel)
+Cagnotte de départ : 50,00 $ | Règles : écart > 8 pts, sortie carnet ≤ 3 %, Kelly/2 plafonné à 6 %, max 5 paris, arrêt à -40 % du plus haut.
+
+[2026-12-03 11:20 UTC] CYCLE 1 — aucun pari.
+1000 marchés récupérés, 631 retenus après filtres (59 trop proches de la fin, 310 sans source officielle identifiable).
+Contexte : BTC −11,5 % en 24 h (52 823 $), ETH −9 % (1 519 $). Volatilité réalisée sur 30 j : BTC 68 %, ETH 75 %.
+Écarts les plus proches (sous le seuil de 8 pts) : BTC sous 50 k$ d'ici le 31/12 (~77 % contre 70 %), BTC au-dessus de 50 k$ le 3/12 à midi ET (~95 % contre 90 %), ETH à 2 000 $ en décembre (~18 % contre 11,5 %).
+Les queues profondes (BTC à 35 k$, ETH à 1 000 $) sont plus chères que le modèle log-normal, ce qui s'explique par des queues épaisses, pas par un écart exploitable.
