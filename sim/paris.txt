@@ -6,3 +6,8 @@ Cagnotte de départ : 50,00 $ | Règles : écart > 8 pts, sortie carnet ≤ 3 %,
 Contexte : BTC −11,5 % en 24 h (52 823 $), ETH −9 % (1 519 $). Volatilité réalisée sur 30 j : BTC 68 %, ETH 75 %.
 Écarts les plus proches (sous le seuil de 8 pts) : BTC sous 50 k$ d'ici le 31/12 (~77 % contre 70 %), BTC au-dessus de 50 k$ le 3/12 à midi ET (~95 % contre 90 %), ETH à 2 000 $ en décembre (~18 % contre 11,5 %).
 Les queues profondes (BTC à 35 k$, ETH à 1 000 $) sont plus chères que le modèle log-normal, ce qui s'explique par des queues épaisses, pas par un écart exploitable.
+
+[2026-12-03 11:50 UTC] CYCLE — aucun pari. 1000 marchés, 645 retenus. BTC 52 871 $, ETH 1 527,60 $.
+Deux écarts bruts > 8 pts selon le modèle, rejetés après ajustement :
+- BTC au-dessus de 50 k$ le 3/12 à midi ET (bougie 1 min Binance) : le modèle brut donne ~100 %, mais après correction (régime de krach, queues épaisses, BTC à seulement 5,4 % du seuil) j'estime ~95 %, face à un ask de 0,906 : écart ~4 pts.
+- ETH à 2 000 $ en décembre (plus haut 1 min Binance) : le modèle brut donne 20 %, mais après correction pour l'élan baissier j'estime ~16 %, face à un ask de 0,12 : écart ~4 pts.
